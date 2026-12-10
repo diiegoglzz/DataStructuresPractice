@@ -3,3 +3,6 @@ bin/
 .settings/
 .classpath
 .project
+# Intellij IDEA
+.idea/
+*.iml
