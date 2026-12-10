@@ -182,4 +182,18 @@ public class AVLTree<T extends Comparable<T>> extends BSTree<T> implements Tree<
 		return counter + countNodesWithSameSubtreeHeight(currentNode.getLeft()) +
 				countNodesWithSameSubtreeHeight(currentNode.getRight());
 	}
+
+	public int getMaxBalanceFactor(){
+		return getMaxBalanceFactor(getRoot());
+	}
+
+	private int getMaxBalanceFactor(BSTNode<T> currentNode){
+		if (currentNode == null) return 0;
+		int max = currentNode.getBalanceFactor();
+
+		max = Math.max(max, getMaxBalanceFactor(currentNode.getLeft()));
+		max = Math.max(max, getMaxBalanceFactor(currentNode.getRight()));
+
+		return max;
+	}
 }
