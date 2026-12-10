@@ -210,4 +210,18 @@ public class AVLTree<T extends Comparable<T>> extends BSTree<T> implements Tree<
 
 		return min;
 	}
+
+	public int countNodesWithBalanceFactor(int balanceFactor){
+		return countNodesWithBalanceFactor(getRoot(), balanceFactor);
+	}
+
+	private int countNodesWithBalanceFactor(BSTNode<T> currentNode, int balanceFactor){
+		if (currentNode == null) return 0;
+		int counter = 0;
+		if (currentNode.getBalanceFactor() == balanceFactor){
+			counter++;
+		}
+		return counter + countNodesWithBalanceFactor(currentNode.getLeft(), balanceFactor) +
+				countNodesWithBalanceFactor(currentNode.getRight(), balanceFactor);
+	}
 }
