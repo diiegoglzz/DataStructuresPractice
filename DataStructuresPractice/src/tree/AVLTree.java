@@ -108,7 +108,7 @@ public class AVLTree<T extends Comparable<T>> extends BSTree<T> implements Tree<
 				countUnbalancedNodes(currentNode.getRight());
 	}
 
-	public int getNodeWithBalanceFactor(BSTNode<T> left, int balanceFactor){
+	public int getNodeWithBalanceFactor(int balanceFactor){
         return getNodesWithBalanceFactor(getRoot(), balanceFactor);
 	}
 
@@ -120,7 +120,8 @@ public class AVLTree<T extends Comparable<T>> extends BSTree<T> implements Tree<
 		if (currentNode.getBalanceFactor() == balanceFactor){
 			counter++;
 		}
-        return counter + getNodeWithBalanceFactor(currentNode.getLeft(), balanceFactor) +
-				getNodeWithBalanceFactor(currentNode.getRight(), balanceFactor);
+		return counter
+				+ getNodesWithBalanceFactor(currentNode.getLeft(), balanceFactor)
+				+ getNodesWithBalanceFactor(currentNode.getRight(), balanceFactor);
 	}
 }
