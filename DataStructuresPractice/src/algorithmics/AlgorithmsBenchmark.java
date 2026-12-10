@@ -12,7 +12,7 @@ public class AlgorithmsBenchmark {
 
 		Class<?> cl;
 		try {
-			cl = Class.forName(className);
+			cl = Class.forName("algorithmics.Algorithms");
 			Object o = cl.getDeclaredConstructor().newInstance();
 			Method m = cl.getMethod(methodName, int.class);
 

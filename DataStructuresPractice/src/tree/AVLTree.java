@@ -72,4 +72,39 @@ public class AVLTree<T extends Comparable<T>> extends BSTree<T> implements Tree<
 		
 		return currentNode;
 	}
+
+	/* ================= EJERCICOS DE PRACTICA PARA EL EXAMEN  ========================= */
+
+	public int countNodesWithBalanceFactorZero(){
+        return countNodesWithBalanceFactorZero(getRoot());
+	}
+
+	private int countNodesWithBalanceFactorZero(BSTNode<T> currentNode){
+		int counter = 0;
+		if (currentNode == null){
+			return 0;
+		}
+		if (currentNode.getBalanceFactor() == 0){
+			counter++;
+		}
+		return counter + countNodesWithBalanceFactorZero(currentNode.getLeft()) +
+				countNodesWithBalanceFactorZero(currentNode.getRight());
+	}
+
+	public int countUnbalancedNodes(){
+        return countUnbalancedNodes(getRoot());
+	}
+
+	private int countUnbalancedNodes(BSTNode<T> currentNode){
+		int counter = 0;
+		if (currentNode == null){
+			return 0;
+		}
+		int balanceFactor = currentNode.getBalanceFactor();
+		if (balanceFactor < -1 || balanceFactor > 1){
+			counter++;
+		}
+		return counter + countUnbalancedNodes(currentNode.getLeft()) +
+				countUnbalancedNodes(currentNode.getRight());
+	}
 }

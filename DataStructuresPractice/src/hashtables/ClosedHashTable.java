@@ -43,6 +43,10 @@ public class ClosedHashTable<T> extends AbstractHashTable<T> implements HashTabl
 	
 	public ClosedHashTable(int capacityB, HashStrategy hashStrategy, 
 			double maxLoadFactor, double minLoadFactor) {
+		if (hashStrategy == null){
+			throw new NullPointerException();
+		}
+
 		this.hashStrategy = hashStrategy;
 		this.maxLoadFactor = maxLoadFactor;
 		this.minLoadFactor = minLoadFactor;
