@@ -227,4 +227,48 @@ public class MinimumBinaryHeap <T extends Comparable<T>> implements PriorityQueu
 		}
 		return counter;
 	}
+
+	public int getIndexOf(T element){
+		if (element == null) {
+			throw new NullPointerException();
+		}
+		for (int i = 0; i < size; i++){
+			if (heap[i].compareTo(element) == 0){
+				return i;
+			}
+		}
+		return -1;
+	}
+
+	public int getCountOfLeaves(){
+		int counter = 0;
+		for (int i = 0; i < size; i++){
+			if (getLeftChildIndex(i) == NO_LEFT_CHILDREN &&
+			getRightChildIndex(i) == NO_RIGTH_CHILDREN){
+				counter++;
+			}
+		}
+		return counter;
+	}
+
+	public int countNodesWithOneChild(){
+		int counter = 0;
+		for (int i = 0; i < size; i++){
+			if (checkOneChild(i)){
+				counter++;
+			}
+		}
+		return counter;
+	}
+
+	//La version previa era menos optima que esta porque sacaba el indice dentro del
+	//metodo cuando en el otro se podria usar el indice directamente
+	private boolean checkOneChild(int index){
+		if (getLeftChildIndex(index) == NO_LEFT_CHILDREN &&
+				getRightChildIndex(index) != NO_RIGTH_CHILDREN){
+			return true;
+		}
+        return getLeftChildIndex(index) != NO_LEFT_CHILDREN &&
+                getRightChildIndex(index) == NO_RIGTH_CHILDREN;
+    }
 }
