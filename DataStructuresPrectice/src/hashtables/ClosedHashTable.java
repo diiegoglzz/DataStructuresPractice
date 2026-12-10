@@ -1,17 +1,21 @@
 package hashtables;
 
-
 public class ClosedHashTable<T> extends AbstractHashTable<T> implements HashTable<T>{
 
 	HashNode<T>[] associativeArray;
 	HashStrategy hashStrategy;
 	int previousPrimeNumber;
+	double maxLoadFactor;
+	double minLoadFactor;
 	
 	final static String INDEX_SEPARATOR_STRING = ":";
 	final static String NODE_SPACING_STRING = "   ";
+	private static final double NO_MIN_LOAD_FACTOR = -1;
+	private static final double NO_MAX_LOAD_FACTOR = 2;
 	
 	
 	public ClosedHashTable(int capacityB, HashStrategy hashStrategy) {
+		/*
 		if (capacityB < 3) {
 			throw new IllegalArgumentException();
 		}
@@ -33,14 +37,25 @@ public class ClosedHashTable<T> extends AbstractHashTable<T> implements HashTabl
 	    	associativeArray[i] = new HashNode<T>();
 	    }
 	    
-	    previousPrimeNumber = getPreviousPrimeNumber(capacityB);
+	    previousPrimeNumber = getPreviousPrimeNumber(capacityB);*/
+	    this(capacityB, hashStrategy, NO_MAX_LOAD_FACTOR, NO_MIN_LOAD_FACTOR);
 	}
 	
-	@Override
-	public boolean add(T element) {
-		// TODO Auto-generated method stub
-		return false;
+	public ClosedHashTable(int capacityB, HashStrategy hashStrategy, 
+			double maxLoadFactor, double minLoadFactor) {
+		this.hashStrategy = hashStrategy;
+		this.maxLoadFactor = maxLoadFactor;
+		this.minLoadFactor = minLoadFactor;
+		
+		initializeEmptyAssociativeArray(capacityB);
 	}
+	
+	public ClosedHashTable(int capacityB, HashStrategy hashStrategy,
+            double maxLoadFactor) {
+
+		this(capacityB, hashStrategy, maxLoadFactor, NO_MIN_LOAD_FACTOR);
+	}
+
 	
 	protected HashNode<T> findMatchingNode(T element) {
 
@@ -91,6 +106,7 @@ public class ClosedHashTable<T> extends AbstractHashTable<T> implements HashTabl
 		}
 		
 		removeElementFromNode(node);
+		inverseDynamicResize();
 		return true;
 	}
 	
@@ -177,4 +193,120 @@ public class ClosedHashTable<T> extends AbstractHashTable<T> implements HashTabl
 
 	    return result;
 	}
+	
+	protected HashNode<T> findAvailableNodeFor(T element){
+		int attemps = 0;
+		int deletedIndex = -1;
+		
+		while (attemps < capacityB) {
+			int index = hashFunction(element, attemps);
+			HashNode<T> currentNode = associativeArray[index];
+			
+			if (currentNode.getStatus() == Status.DELETED) {
+				if (deletedIndex == -1) {
+					deletedIndex = index;
+				}
+			} else if (currentNode.getStatus() == Status.VALID) {
+				if (currentNode.getElement().equals(element)) {
+					return null;
+				}
+			} else if (currentNode.getStatus() == Status.EMPTY) {
+				if (deletedIndex != -1) {
+					return associativeArray[deletedIndex];
+				}
+				return currentNode;
+			}
+			attemps++;
+		}
+		
+		if (deletedIndex != -1) {
+			return associativeArray[deletedIndex];
+		}
+		return null;
+	}
+	
+	protected void addElementToNode(HashNode<T> node, T element) {
+		if (capacityB == elementNumber) {
+			throw new IllegalStateException();
+		}
+		if (element == null) {
+			throw new NullPointerException();
+		}
+		if (node.getStatus() == Status.VALID) {
+			throw new IllegalArgumentException();
+		}
+		node.setStatus(Status.VALID);
+		node.setElement(element);
+		elementNumber++;
+	}
+	
+	@Override
+	public boolean add(T element) {
+		if (capacityB == elementNumber) {
+			throw new IllegalStateException();
+		}
+		HashNode<T> node = findAvailableNodeFor(element);
+		if (node == null) {
+			return false;
+		}
+		addElementToNode(node, element);
+		dynamicResize();
+		return true;
+	}
+	
+	protected void initializeEmptyAssociativeArray(int newCapacityB) {
+		if (newCapacityB < 3) {
+			throw new IllegalArgumentException();
+		}
+		if (!isPrimeNumber(newCapacityB)) {
+			newCapacityB = getNextPrimeNumber(newCapacityB);
+		}
+		previousPrimeNumber = getPreviousPrimeNumber(newCapacityB);
+		associativeArray = new HashNode[newCapacityB];
+		
+		for (int i = 0; i < newCapacityB; i++) {
+			associativeArray[i] = new HashNode<T>();
+		}
+		elementNumber = 0;
+		capacityB = newCapacityB;
+	}
+	
+	
+	protected void updateCapacity(int newCapacity) {
+		if (newCapacity < elementNumber) {
+			throw new IllegalArgumentException();
+		}
+		HashNode<T>[] oldArray = associativeArray;
+		
+		initializeEmptyAssociativeArray(newCapacity);
+		
+		for (int i = 0; i < oldArray.length; i++) {
+			
+			if (oldArray[i].getStatus() == Status.VALID) {
+				add(oldArray[i].getElement());
+			}
+		}
+	}
+	
+	protected void dynamicResize() {
+		if (getLoadFactor() <= maxLoadFactor) {
+			return;
+		}
+		updateCapacity(getNextPrimeNumber(capacityB*2));
+	}
+	
+	protected void inverseDynamicResize() {
+		if (getLoadFactor() >= minLoadFactor) {
+			return;
+		}
+		int newCapacity = capacityB/2;
+		if (newCapacity <= 3) {
+			newCapacity = 3;
+		} else {
+			newCapacity = getPreviousPrimeNumber(newCapacity);
+		}
+		
+		updateCapacity(newCapacity);
+	}
+
 }
