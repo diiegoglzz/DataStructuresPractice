@@ -186,4 +186,45 @@ public class MinimumBinaryHeap <T extends Comparable<T>> implements PriorityQueu
 	public int getSize() {
 		return size;
 	}
+
+	/*================== EJERCICIOS PARA EXAMEN ========================= */
+
+	public int countElementsGreaterThan(T element){
+		if (element == null) {
+			throw new NullPointerException();
+		}
+		int counter = 0;
+		for (int i = 0; i < size; i++){
+			if (heap[i].compareTo(element) > 0){
+				counter++;
+			}
+		}
+		return counter;
+	}
+
+	public int countElementsSmallerThan(T element){
+		if (element == null) {
+			throw new NullPointerException();
+		}
+		int counter = 0;
+		for (int i = 0; i < size; i++){
+			if (heap[i].compareTo(element) < 0){
+				counter++;
+			}
+		}
+		return counter;
+	}
+
+	public int countElementsEqualTo(T element){
+		if (element == null){
+			throw new NullPointerException();
+		}
+		int counter = 0;
+		for (int i = 0; i < size; i++){
+			if (heap[i].compareTo(element) == 0){
+				counter++;
+			}
+		}
+		return counter;
+	}
 }
