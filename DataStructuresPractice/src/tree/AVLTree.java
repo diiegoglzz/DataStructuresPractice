@@ -124,4 +124,20 @@ public class AVLTree<T extends Comparable<T>> extends BSTree<T> implements Tree<
 				+ getNodesWithBalanceFactor(currentNode.getLeft(), balanceFactor)
 				+ getNodesWithBalanceFactor(currentNode.getRight(), balanceFactor);
 	}
+
+	public int getHeightOfNodesWithBalanceFactorZero(){
+        return  getHeightOfNodesWithBalanceFactorZero(getRoot());
+	}
+
+	private int  getHeightOfNodesWithBalanceFactorZero(BSTNode<T> currentNode){
+		int counter = 0;
+		if (currentNode == null){
+			return 0;
+		}
+		if (currentNode.getBalanceFactor() == 0){
+			counter += currentNode.getHeight();
+		}
+		return counter +  getHeightOfNodesWithBalanceFactorZero(currentNode.getLeft()) +
+				getHeightOfNodesWithBalanceFactorZero(currentNode.getRight());
+	}
 }

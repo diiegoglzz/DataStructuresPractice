@@ -82,4 +82,8 @@ public class BSTNode<T extends Comparable<T>> {
 	    }
 	    return rightHeight - leftHeight;
 	}
+
+    public BSTNode<T> getç() {
+        return null;
+    }
 }
