@@ -170,4 +170,16 @@ public class AVLTree<T extends Comparable<T>> extends BSTree<T> implements Tree<
 		return counter + countNodesWithRightHeavySubtree(currentNode.getLeft())+
 				countNodesWithRightHeavySubtree(currentNode.getRight());
 	}
+
+	public int countNodesWithSameSubtreeHeight(){
+		return countNodesWithSameSubtreeHeight(getRoot());
+	}
+
+	private int countNodesWithSameSubtreeHeight(BSTNode<T> currentNode){
+		if (currentNode == null) return 0;
+		int counter = 0;
+		if (currentNode.getBalanceFactor() == 0) counter++;
+		return counter + countNodesWithSameSubtreeHeight(currentNode.getLeft()) +
+				countNodesWithSameSubtreeHeight(currentNode.getRight());
+	}
 }
