@@ -188,12 +188,26 @@ public class AVLTree<T extends Comparable<T>> extends BSTree<T> implements Tree<
 	}
 
 	private int getMaxBalanceFactor(BSTNode<T> currentNode){
-		if (currentNode == null) return 0;
+		if (currentNode == null) return Integer.MIN_VALUE;
 		int max = currentNode.getBalanceFactor();
 
 		max = Math.max(max, getMaxBalanceFactor(currentNode.getLeft()));
 		max = Math.max(max, getMaxBalanceFactor(currentNode.getRight()));
 
 		return max;
+	}
+
+	public int getMinBalanceFactor(){
+		return getMinBalanceFactor(getRoot());
+	}
+
+	private int getMinBalanceFactor(BSTNode<T> currentNode){
+		if (currentNode == null) return Integer.MAX_VALUE;
+		int min = currentNode.getBalanceFactor();
+
+		min = Math.min(min, getMinBalanceFactor(currentNode.getLeft()));
+		min = Math.min(min, getMinBalanceFactor(currentNode.getRight()));
+
+		return min;
 	}
 }
