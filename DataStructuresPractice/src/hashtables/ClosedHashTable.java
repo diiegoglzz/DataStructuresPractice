@@ -313,4 +313,15 @@ public class ClosedHashTable<T> extends AbstractHashTable<T> implements HashTabl
 		updateCapacity(newCapacity);
 	}
 
+	// ====================== EJERCICIOS PARA EXAMEN ======================
+
+	public int countValidElements(){
+		int counter = 0;
+		for (int i = 0; i < associativeArray.length; i++){
+			if (associativeArray[i].getStatus() == Status.VALID){
+				counter++;
+			}
+		}
+		return counter;
+	}
 }

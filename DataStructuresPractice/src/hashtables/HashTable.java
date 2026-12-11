@@ -68,4 +68,6 @@ public interface HashTable<T> {
 	 */
 	double getLoadFactor();
 
+	// =========== EJERCICIOS DE EXAMEN ===============
+	public int countValidElements();
 }

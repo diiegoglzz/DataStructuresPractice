@@ -314,5 +314,43 @@ public class MinimumBinaryHeap <T extends Comparable<T>> implements PriorityQueu
 		return counter;
 	}
 
+	public int getNumberOfElementsSmallerThanAt(T element, int level){
+		if (element == null){
+			throw new NullPointerException();
+		}
+		if (level < 0){
+			throw new IllegalArgumentException();
+		}
+		if (isEmpty() || level > getHeight()){
+			return 0;
+		}
+		int counter = 0;
+		int start = (int) (Math.pow(2, level) - 1);
+		int end = (int) (Math.pow(2, level + 1) - 2);
+		for (int i = start; i <= end; i++){
+			if (heap[i].compareTo(element) < 0){
+				counter++;
+			}
+		}
+		return counter;
+	}
+
+	public int getIndexOfSmallestElementAtLevel(int level){
+		if (level < 0){
+			throw new IllegalArgumentException();
+		}
+		if (isEmpty() || level > getHeight()){
+			return -1;
+		}
+		int start = (int) Math.pow(2, level) - 1;
+		int end = (int) Math.pow(2, level+1) - 2;
+		T min = heap[start];
+		for (int i = start; i <= end; i++){
+			if (heap[i].compareTo(min) < 0){
+                min = heap[i];
+			}
+		}
+		return getIndexOf(min);
+	}
 
 }
