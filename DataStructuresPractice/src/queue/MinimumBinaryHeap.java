@@ -271,4 +271,48 @@ public class MinimumBinaryHeap <T extends Comparable<T>> implements PriorityQueu
         return getLeftChildIndex(index) != NO_LEFT_CHILDREN &&
                 getRightChildIndex(index) == NO_RIGTH_CHILDREN;
     }
+
+	public int getHeight(){
+		if (isEmpty()) return -1;
+		return (int) (Math.log(size) / Math.log(2));
+	}
+
+	public int getNumberOfNodesAtLevel(int level){
+		if (level < 0){
+			throw new IllegalArgumentException();
+		}
+		if (isEmpty() || level > getHeight()){
+			return 0;
+		}
+		int counter = 0;
+		int start = (int) Math.pow(2, level) - 1;
+		int end = (int) Math.pow(2, level + 1) - 2;
+		for (int i = start; i <= end && i < size; i++){
+			counter++;
+		}
+		return counter;
+	}
+
+	public int getNumberOfElementsGreaterThanAt(T element, int level){
+        if (element == null){
+			throw new NullPointerException();
+		}
+		if (level < 0){
+			throw new IllegalArgumentException();
+		}
+		if (isEmpty() || level > getHeight()){
+			return 0;
+		}
+		int counter = 0;
+		int start = (int) (Math.pow(2, level) - 1);
+		int end = (int) (Math.pow(2, level + 1) - 2);
+		for (int i = start; i <= end; i++){
+			if (heap[i].compareTo(element) > 0){
+				counter++;
+			}
+		}
+		return counter;
+	}
+
+
 }
