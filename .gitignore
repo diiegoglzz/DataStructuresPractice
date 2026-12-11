@@ -6,3 +6,4 @@ bin/
 # Intellij IDEA
 **/.idea/
 **/*.iml
+**/out/
