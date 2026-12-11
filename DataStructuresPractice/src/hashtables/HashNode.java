@@ -1,6 +1,6 @@
 package hashtables;
 
-public class HashNode<T>{
+public class HashNode<T extends Comparable<T>>{
 
 	T element;
 	Status status;

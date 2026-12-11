@@ -1,6 +1,6 @@
 package hashtables;
 
-public class ClosedHashTable<T> extends AbstractHashTable<T> implements HashTable<T>{
+public class ClosedHashTable<T extends Comparable<T>> extends AbstractHashTable<T> implements HashTable<T>{
 
 	HashNode<T>[] associativeArray;
 	HashStrategy hashStrategy;
@@ -318,6 +318,47 @@ public class ClosedHashTable<T> extends AbstractHashTable<T> implements HashTabl
 	public int countValidElements(){
 		int counter = 0;
 		for (int i = 0; i < associativeArray.length; i++){
+			if (associativeArray[i].getStatus() == Status.VALID){
+				counter++;
+			}
+		}
+		return counter;
+	}
+
+	public int getNumberOfElementsGreaterThan(T element){
+		if (element == null){
+			throw new NullPointerException();
+		}
+		int counter = 0;
+		for (int i = 0; i < associativeArray.length; i++){
+			if (associativeArray[i].getStatus() == Status.VALID) {
+				if (associativeArray[i].getElement().compareTo(element) > 0) {
+					counter++;
+				}
+			}
+		}
+		return counter;
+	}
+
+	public int getIndexOf(T element){
+		if (element == null){
+			throw new NullPointerException();
+		}
+		int index = -1;
+		for (int i = 0; i < associativeArray.length; i++){
+			if (associativeArray[i].getStatus() == Status.VALID){
+				if (associativeArray[i].getElement().compareTo(element) == 0){
+					index = i;
+				}
+			}
+		}
+		return index;
+	}
+
+	public int getNumberOfElementsAtEvenIndexes() {
+		int counter = 0;
+
+		for (int i = 0; i < associativeArray.length; i+=2){
 			if (associativeArray[i].getStatus() == Status.VALID){
 				counter++;
 			}

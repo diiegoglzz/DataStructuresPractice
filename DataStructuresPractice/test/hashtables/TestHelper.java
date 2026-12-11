@@ -19,7 +19,7 @@ public class TestHelper {
 		return sb.substring(0, sb.length() - ClosedHashTable.NODE_SPACING_STRING.length());
 	}
 
-	public static <T> void setHashTableNodes(ClosedHashTable<T> hashTable, Status[] statuses, T[] elements) {
+	public static <T extends Comparable<T>> void setHashTableNodes(ClosedHashTable<T> hashTable, Status[] statuses, T[] elements) {
 		// Reset element number and capacity
 		hashTable.capacityB = statuses.length;
 		hashTable.elementNumber = 0;
@@ -38,7 +38,7 @@ public class TestHelper {
 		}
 	}
 
-	public static <T> void setAsDeletedHelper(ClosedHashTable<T> table, int index, T element) {
+	public static <T extends Comparable<T>> void setAsDeletedHelper(ClosedHashTable<T> table, int index, T element) {
 		// Set the node at the specified index as DELETED with the given element.
 		HashNode<T> node = table.associativeArray[index];
 		node.setElement(element);

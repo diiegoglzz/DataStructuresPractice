@@ -12,7 +12,7 @@ public class RemoveHelperTests {
 	final static Status D = Status.DELETED;
 	final static Integer N = null;
 
-	<T> void removeElementFromNodeTestHelper(ClosedHashTable<T> table, int index) {
+	<T extends Comparable<T>> void removeElementFromNodeTestHelper(ClosedHashTable<T> table, int index) {
 		// Get the number of elements before removal.
 		int currentElementNumber = table.getElementNumber();
 

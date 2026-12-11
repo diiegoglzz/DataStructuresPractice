@@ -70,4 +70,10 @@ public interface HashTable<T> {
 
 	// =========== EJERCICIOS DE EXAMEN ===============
 	public int countValidElements();
+
+	public int getNumberOfElementsGreaterThan(T element);
+
+	public int getIndexOf(T element);
+
+	public int getNumberOfElementsAtEvenIndexes();
 }

@@ -12,7 +12,7 @@ public class AddHelperTests {
 	final static Status D = Status.DELETED;
 	final static Integer N = null;
 
-	<T> void addElementToNodeTestHelper(ClosedHashTable<T> table, int index, T element) {
+	<T extends Comparable<T>> void addElementToNodeTestHelper(ClosedHashTable<T> table, int index, T element) {
 		// Get the number of elements before addition.
 		int currentElementNumber = table.getElementNumber();
 

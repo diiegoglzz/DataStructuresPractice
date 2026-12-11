@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class CountValidElements {
+public class CountValidElementsTests {
     final static Status E = Status.EMPTY;
     final static Status V = Status.VALID;
     final static Status D = Status.DELETED;
